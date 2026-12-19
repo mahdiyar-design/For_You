@@ -1,0 +1,840 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090609">
+<title>برای فسقلی | ۴ دی ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #090609;
+    --red: #a51f43;
+    --pink: #e85b7d;
+    --white: #f5e9ec;
+    --muted: #a99ba0;
+}
+
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+        radial-gradient(ellipse at 50% 40%, #34101e 0%, transparent 55%),
+        radial-gradient(ellipse at 10% 90%, #250d19 0%, transparent 45%),
+        #090609;
+    overflow: hidden;
+}
+
+.glow {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: #a51f43;
+    filter: blur(140px);
+    opacity: .2;
+    animation: glow 9s infinite alternate;
+}
+
+.glow.one {
+    top: -150px;
+    right: -100px;
+}
+
+.glow.two {
+    bottom: -180px;
+    left: -100px;
+}
+
+@keyframes glow {
+    to {
+        transform: translate(60px,-40px) scale(1.3);
+    }
+}
+
+#stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+    from {opacity: .15; transform: scale(.7);}
+    to {opacity: .8; transform: scale(1.5);}
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 18px;
+}
+
+.screen {
+    width: 100%;
+    max-width: 700px;
+    text-align: center;
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.small-label {
+    color: var(--pink);
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-size: clamp(30px,7vw,55px);
+    line-height: 1.8;
+    font-weight: 700;
+}
+
+h1 span {
+    color: var(--pink);
+    text-shadow: 0 0 30px #a51f4370;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2.5;
+    font-weight: 300;
+    margin-top: 12px;
+}
+
+.main-heart {
+    font-size: 65px;
+    margin: 30px 0;
+    display: inline-block;
+    color: #e85b7d;
+    filter: drop-shadow(0 0 25px #e83c68);
+    animation: heartbeat 1.8s infinite;
+}
+
+@keyframes heartbeat {
+    0%,100% {transform: scale(1);}
+    15% {transform: scale(1.15);}
+    30% {transform: scale(1);}
+    45% {transform: scale(1.1);}
+}
+
+.primary-btn {
+    border: 1px solid #e85b7d65;
+    background: linear-gradient(135deg,#a51f43,#68152e);
+    color: white;
+    padding: 15px 35px;
+    border-radius: 50px;
+    font-size: 14px;
+    box-shadow: 0 0 30px #a51f4330;
+    transition: .3s;
+    margin-top: 20px;
+}
+
+.primary-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 40px #a51f4350;
+}
+
+.primary-btn:disabled {
+    opacity: .7;
+    cursor: wait;
+}
+
+.date {
+    margin-top: 50px;
+    color: #806b73;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* Envelope */
+
+.envelope-area {
+    margin: 45px auto 30px;
+    width: 210px;
+    height: 150px;
+    position: relative;
+    perspective: 800px;
+}
+
+.envelope {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    background: #68172f;
+    border-radius: 5px;
+    box-shadow: 0 15px 50px #0008, 0 0 35px #a51f4330;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 105px solid #8e2341;
+    border-right: 105px solid #8e2341;
+    border-top: 80px solid transparent;
+    z-index: 3;
+}
+
+.envelope::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 105px solid transparent;
+    border-right: 105px solid transparent;
+    border-top: 85px solid #b33758;
+    transform-origin: top;
+    transition: transform .8s ease;
+    z-index: 4;
+}
+
+.envelope.open::after {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope-letter {
+    position: absolute;
+    width: 85%;
+    height: 90%;
+    left: 7.5%;
+    bottom: 5%;
+    background: #f5e5e8;
+    border-radius: 4px;
+    transition: transform 1s .4s ease;
+    z-index: 2;
+}
+
+.envelope.open .envelope-letter {
+    transform: translateY(-100px);
+}
+
+.seal {
+    position: absolute;
+    z-index: 5;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #d34b6c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    box-shadow: 0 0 20px #0005;
+    transition: .4s;
+}
+
+.envelope.open .seal {
+    opacity: 0;
+}
+
+/* Letter */
+
+#letterScreen {
+    display: none;
+    width: 100%;
+    max-width: 650px;
+}
+
+.letter-card {
+    background: linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+    border: 1px solid #ffffff12;
+    border-radius: 24px;
+    padding: clamp(25px,6vw,55px);
+    text-align: right;
+    box-shadow: 0 20px 80px #0005;
+    backdrop-filter: blur(15px);
+    position: relative;
+    overflow: hidden;
+}
+
+.letter-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg,transparent,#e85b7d,transparent);
+}
+
+.letter-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.letter-heading h2 {
+    font-size: 27px;
+    color: #f5dce3;
+    margin-bottom: 10px;
+}
+
+.letter-heading span {
+    font-size: 12px;
+    color: var(--pink);
+}
+
+.letter-content {
+    color: #ded0d4;
+    font-size: 14px;
+    line-height: 3;
+    font-weight: 300;
+}
+
+.letter-content p {
+    margin-bottom: 20px;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: .8s ease;
+}
+
+.letter-content p.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.letter-signature {
+    text-align: center;
+    padding-top: 30px;
+    margin-top: 20px;
+    border-top: 1px solid #ffffff12;
+    opacity: 0;
+    transition: 1s;
+}
+
+.letter-signature.show {
+    opacity: 1;
+}
+
+.signature-heart {
+    font-size: 30px;
+    margin-bottom: 15px;
+    color: var(--pink);
+}
+
+.signature-text {
+    font-size: 17px;
+    color: var(--pink);
+    font-weight: 500;
+}
+
+.signature-date {
+    font-size: 11px;
+    color: #8d7b82;
+    margin-top: 12px;
+}
+
+/* Ending */
+
+#endScreen {
+    display: none;
+    text-align: center;
+    animation: fadeIn 1.5s ease;
+}
+
+.end-heart {
+    font-size: 75px;
+    animation: heartbeat 1.8s infinite;
+    margin-bottom: 25px;
+}
+
+.end-title {
+    font-size: clamp(25px,6vw,40px);
+    line-height: 2;
+}
+
+.end-title span {
+    color: var(--pink);
+}
+
+.end-message {
+    color: #a99ba0;
+    font-size: 14px;
+    line-height: 2.7;
+    margin-top: 20px;
+}
+
+.floating-heart {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    animation: floatUp linear forwards;
+    z-index: 10;
+    opacity: 0;
+}
+
+@keyframes floatUp {
+    0% {transform: translateY(0); opacity: 0;}
+    15% {opacity: .8;}
+    100% {transform: translateY(-110vh) rotate(35deg); opacity: 0;}
+}
+
+footer {
+    color: #68545d;
+    font-size: 10px;
+    text-align: center;
+    padding: 20px;
+}
+
+@media(max-width:500px) {
+    .letter-card {
+        border-radius: 18px;
+    }
+
+    .letter-content {
+        font-size: 13px;
+        line-height: 2.8;
+    }
+
+    .envelope-area {
+        transform: scale(.9);
+    }
+
+    .subtitle {
+        font-size: 13px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background">
+    <div class="glow one"></div>
+    <div class="glow two"></div>
+</div>
+
+<div id="stars"></div>
+
+<main class="container">
+
+    <!-- Welcome -->
+
+    <section class="screen" id="welcomeScreen">
+
+        <div class="small-label">A LITTLE SOMETHING FOR YOU</div>
+
+        <h1>
+            هی فسقلی...
+            <br>
+            <span>این برای توئه ❤️</span>
+        </h1>
+
+        <p class="subtitle">
+            یه چیزی هست که دلم می‌خواست
+            <br>
+            به جای گفتن، برات بنویسم.
+        </p>
+
+        <div class="main-heart">♥</div>
+
+        <br>
+
+        <button class="primary-btn" id="startBtn">
+            یه چیزی برات دارم ←
+        </button>
+
+        <div class="date">04 DEY · JUST FOR YOU</div>
+
+    </section>
+
+    <!-- Envelope -->
+
+    <section class="screen" id="envelopeScreen" style="display:none;">
+
+        <div class="small-label">SOMETHING FROM MY HEART</div>
+
+        <h1 style="font-size:30px;">
+            یه نامه برای <span>فسقلی</span>
+        </h1>
+
+        <p class="subtitle">
+            این پاکت رو باز کن...
+            <br>
+            چند تا حرف هست که می‌خوام بخونیشون.
+        </p>
+
+        <div class="envelope-area">
+            <div class="envelope" id="envelope">
+                <div class="envelope-letter"></div>
+                <div class="seal">♥</div>
+            </div>
+        </div>
+
+        <button class="primary-btn" id="openBtn">
+            باز کردن نامه ❤️
+        </button>
+
+        <div class="date">A LETTER JUST FOR YOU</div>
+
+    </section>
+
+    <!-- Letter -->
+
+    <section id="letterScreen">
+
+        <div class="letter-card">
+
+            <div class="letter-heading">
+                <h2>برای تو، فسقلی...</h2>
+                <span>۴ دی · چند خط از ته دل</span>
+            </div>
+
+            <div class="letter-content" id="letterContent">
+
+                <p>
+                    نمی‌دونم وقتی این نوشته رو می‌خونی چه حسی داری،
+                    اما امیدوارم لبخند کوچیکی روی لبت بشینه؛
+                    چون تمام چیزی که می‌خوام، اینه که بدونی چقدر برام عزیزی.
+                </p>
+
+                <p>
+                    بعضی آدم‌ها یه جوری وارد زندگی آدم می‌شن که شاید اولش
+                    حتی فکرش رو هم نکنی یه روز انقدر برات مهم بشن.
+                    اما کم‌کم حضورشون می‌شه یکی از قشنگ‌ترین قسمت‌های روزت؛
+                    پیام‌هاشون، خنده‌هاشون، حرف زدن باهاشون و حتی همون
+                    لحظه‌های ساده‌ای که شاید برای خودشون خیلی معمولی باشه.
+                </p>
+
+                <p>
+                    تو برای من یکی از همون آدم‌هایی.
+                </p>
+
+                <p>
+                    نمی‌دونم دقیقاً از کِی این‌قدر برام خاص شدی؛
+                    از کِی دیدن اسمت روی صفحه گوشیم باعث لبخندم شد،
+                    یا از کِی حرف زدن باهات تبدیل شد به یکی از قسمت‌های
+                    دوست‌داشتنی روزم. فقط می‌دونم که حالا بودنت برام
+                    ارزش زیادی داره.
+                </p>
+
+                <p>
+                    شاید همیشه نتونم اون‌طور که باید نشون بدم،
+                    اما خیلی از لحظه‌های کوچیکی که با تو می‌گذرونم،
+                    بیشتر از چیزی که فکر می‌کنی توی ذهنم می‌مونن.
+                </p>
+
+                <p>
+                    دوست دارم همیشه بخندی؛ حتی روزهایی که همه‌چیز
+                    اون‌طوری که می‌خوای پیش نمی‌ره. دوست دارم بدونی
+                    یه نفر هست که خوشحالیت براش مهمه، که از شنیدن
+                    خبرهای خوبت خوشحال می‌شه و حتی توی روزهای معمولی
+                    هم با فکر کردن بهت لبخند می‌زنه.
+                </p>
+
+                <p>
+                    بعضی وقت‌ها آدم دلش می‌خواد بدون دلیل خاصی به یکی بگه
+                    که چقدر دوست‌داشتنیه؛ فقط برای اینکه شاید ندونه
+                    چقدر حضورش می‌تونه حال یه نفر رو خوب کنه.
+                </p>
+
+                <p>
+                    فسقلی، امیدوارم هیچ‌وقت لبخندت رو از دست ندی.
+                    امیدوارم حتی توی شلوغ‌ترین و سخت‌ترین روزهات هم
+                    یه دلیل کوچیک برای خوشحال بودن پیدا کنی.
+                    چون تو لایق قشنگ‌ترین اتفاق‌هایی و دلم می‌خواد
+                    همیشه بهترین‌ها نصیبت بشه.
+                </p>
+
+                <p>
+                    فقط خواستم امروز یه یادآوری کوچیک داشته باشی
+                    که چقدر آدم دوست‌داشتنی و ارزشمندی هستی. ❤️
+                </p>
+
+            </div>
+
+            <div class="letter-signature" id="signature">
+
+                <div class="signature-heart">♥</div>
+
+                <div class="signature-text">
+                    ۴ دی مبارک، دختر خاص روزهای من.
+                </div>
+
+                <div class="signature-date">
+                    با یه عالمه حس خوب، برای تو...
+                </div>
+
+            </div>
+
+            <div style="text-align:center; margin-top:30px;">
+                <button class="primary-btn" id="finishBtn" style="display:none;">
+                    یه چیز دیگه هم هست...
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Ending -->
+
+    <section id="endScreen">
+
+        <div class="end-heart">❤️</div>
+
+        <div class="small-label">ONE LAST THING</div>
+
+        <h2 class="end-title">
+            فقط خواستم بدونی...
+            <br>
+            <span>بودنت قشنگه.</span>
+        </h2>
+
+        <p class="end-message">
+            شاید این فقط چند خط نوشته باشه،
+            <br>
+            ولی پشت هر کدومش یه حس واقعی وجود داره.
+            <br>
+            امیدوارم همیشه دلت خوش باشه، فسقلی.
+        </p>
+
+        <div class="date">
+            ۴ دی · برای تو که فرق داری ♥
+        </div>
+
+        <button class="primary-btn" id="againBtn">
+            دوباره از اول بخون
+        </button>
+
+    </section>
+
+</main>
+
+<footer>
+    MADE WITH A LITTLE BIT OF LOVE ♥
+</footer>
+
+<script>
+
+// Stars
+
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 80; i++) {
+    const star = document.createElement("div");
+
+    star.className = "star";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 3 + "s";
+    star.style.animationDuration = (2 + Math.random() * 4) + "s";
+
+    stars.appendChild(star);
+}
+
+// Elements
+
+const welcomeScreen = document.getElementById("welcomeScreen");
+const envelopeScreen = document.getElementById("envelopeScreen");
+const letterScreen = document.getElementById("letterScreen");
+const endScreen = document.getElementById("endScreen");
+
+const envelope = document.getElementById("envelope");
+const letterContent = document.getElementById("letterContent");
+const signature = document.getElementById("signature");
+
+const startBtn = document.getElementById("startBtn");
+const openBtn = document.getElementById("openBtn");
+const finishBtn = document.getElementById("finishBtn");
+const againBtn = document.getElementById("againBtn");
+
+// Screen transition
+
+function showScreen(screen) {
+
+    [welcomeScreen, envelopeScreen, letterScreen, endScreen]
+        .forEach(item => item.style.display = "none");
+
+    screen.style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+// Start
+
+startBtn.addEventListener("click", () => {
+    showScreen(envelopeScreen);
+});
+
+// Open envelope
+
+openBtn.addEventListener("click", () => {
+
+    openBtn.disabled = true;
+    openBtn.textContent = "داره باز می‌شه...";
+
+    envelope.classList.add("open");
+
+    setTimeout(() => {
+        showScreen(letterScreen);
+        startLetter();
+    }, 1400);
+
+});
+
+// Letter animation
+
+let letterTimers = [];
+
+function startLetter() {
+
+    const paragraphs = letterContent.querySelectorAll("p");
+
+    paragraphs.forEach((paragraph, index) => {
+
+        const timer = setTimeout(() => {
+
+            paragraph.classList.add("show");
+
+            paragraph.scrollIntoView({
+                behavior: "smooth",
+                block: "nearest"
+            });
+
+            if (index === paragraphs.length - 1) {
+
+                const signatureTimer = setTimeout(() => {
+                    signature.classList.add("show");
+                    finishBtn.style.display = "inline-block";
+                }, 1000);
+
+                letterTimers.push(signatureTimer);
+            }
+
+        }, 1100 * (index + 1));
+
+        letterTimers.push(timer);
+    });
+}
+
+// Finish
+
+finishBtn.addEventListener("click", () => {
+
+    showScreen(endScreen);
+    createHearts(35);
+
+});
+
+// Floating hearts
+
+function createHearts(amount) {
+
+    const hearts = ["♥", "♡", "❤"];
+
+    for (let i = 0; i < amount; i++) {
+
+        setTimeout(() => {
+
+            const heart = document.createElement("div");
+
+            heart.className = "floating-heart";
+            heart.textContent = hearts[
+                Math.floor(Math.random() * hearts.length)
+            ];
+
+            heart.style.left = Math.random() * 100 + "%";
+            heart.style.fontSize = (12 + Math.random() * 20) + "px";
+            heart.style.color = "#e85b7d";
+            heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 10000);
+
+        }, i * 120);
+    }
+}
+
+// Restart
+
+againBtn.addEventListener("click", () => {
+
+    letterTimers.forEach(clearTimeout);
+    letterTimers = [];
+
+    envelope.classList.remove("open");
+
+    document.querySelectorAll(".letter-content p").forEach(p => {
+        p.classList.remove("show");
+    });
+
+    signature.classList.remove("show");
+
+    finishBtn.style.display = "none";
+
+    openBtn.disabled = false;
+    openBtn.textContent = "باز کردن نامه ❤️";
+
+    document.querySelectorAll(".floating-heart").forEach(h => h.remove());
+
+    showScreen(welcomeScreen);
+
+});
+
+</script>
+
+</body>
+</html>
